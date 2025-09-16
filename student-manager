@@ -1,0 +1,101 @@
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def display(self):
+        print(f"{self.name} | Age: {self.age}")
+
+
+class StudentManager:
+    def __init__(self):
+        self.students = []
+
+    def create_student(self):
+        name = input("Enter student name: ")
+        age = input("Enter student age: ")
+        student = Student(name, age)
+        self.students.append(student)
+        print("Student added ✅")
+
+    def read_students(self):
+        if len(self.students) == 0:
+            print("No students yet!")
+        else:
+            print("\n--- Students ---")
+            for i, student in enumerate(self.students):
+                print(f"{i+1}. ", end="")
+                student.display()
+
+    def update_student(self):
+        self.read_students()
+        num = input("Enter student number to update: ")
+        if num.isdigit():
+            index = int(num) - 1
+            if 0 <= index < len(self.students):
+                student = self.students[index]
+                new_name = input("Enter new name (leave blank to keep current): ")
+                new_age = input("Enter new age (leave blank to keep current): ")
+                if new_name != "":
+                    student.name = new_name
+                if new_age != "":
+                    student.age = new_age
+                print("Student updated ✅")
+            else:
+                print("Invalid number!")
+        else:
+            print("Enter a valid number!")
+
+    def delete_student(self):
+        self.read_students()
+        num = input("Enter student number to delete: ")
+        if num.isdigit():
+            index = int(num) - 1
+            if 0 <= index < len(self.students):
+                student = self.students.pop(index)
+                print(f"Deleted student {student.name} ✅")
+            else:
+                print("Invalid number!")
+        else:
+            print("Enter a valid number!")
+
+    def save_students(self):
+        with open("students.txt", "w") as file:
+            for student in self.students:
+                file.write(student.name + "," + student.age + "\n")
+        print("Students saved 💾")
+
+
+def main():
+    manager = StudentManager()
+
+    while True:
+        print("\n--- Student Manager ---")
+        print("1. Create student")
+        print("2. Read students")
+        print("3. Update student")
+        print("4. Delete student")
+        print("5. Save students")
+        print("6. Exit")
+
+        choice = input("Choose (1-6): ")
+
+        if choice == "1":
+            manager.create_student()
+        elif choice == "2":
+            manager.read_students()
+        elif choice == "3":
+            manager.update_student()
+        elif choice == "4":
+            manager.delete_student()
+        elif choice == "5":
+            manager.save_students()
+        elif choice == "6":
+            print("Bye 👋")
+            break
+        else:
+            print("Invalid choice!")
+
+
+if __name__ == "__main__":
+    main()
